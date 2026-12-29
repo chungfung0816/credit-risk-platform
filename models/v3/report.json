@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "batches": 3,
+  "customers": 23970,
+  "recall": 0.603,
+  "cost": 3074000
+}
