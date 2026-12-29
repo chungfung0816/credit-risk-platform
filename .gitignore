@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+new_customers/
+models/*/model.joblib
+data/clean_customers.csv
+data/hard_times.csv

@@ -1,0 +1,35 @@
+name: Retrain
+
+# When to run: a batch file changes, or you press the button
+on:
+  push:
+    paths:
+      - "data/batch_*.csv"
+  workflow_dispatch:
+
+# Let it save results back to this repository
+permissions:
+  contents: write
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python pipeline.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: new-model
+          path: models/*/model.joblib
+          if-no-files-found: ignore
+      - name: Save the reports and live.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models live.json
+          git diff --cached --quiet || git commit -m "Retrain on new customers"
+          git push
